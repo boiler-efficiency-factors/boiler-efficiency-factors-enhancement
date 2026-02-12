@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "name": "송풍기 인버터 출력",
+      "dtype": "float",
+      "min": 0
+    },
+    {
+      "name": "가스 댐퍼",
+      "dtype": "float",
+      "min": 0
+    },
+    {
+      "name": "AIR 댐퍼",
+      "dtype": "float",
+      "min": 0
+    },
+    {
+      "name": "재순환 댐퍼",
+      "dtype": "float",
+      "min": 0
+    }
+  ]
+}

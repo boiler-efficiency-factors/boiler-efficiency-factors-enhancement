@@ -36,7 +36,7 @@ def preprocessor(raw_df: pd.DataFrame) -> pd.DataFrame:
         df[num_cols] = num_imputer.fit_transform(df[num_cols])
         
         # 스케일링
-        scaler = StandardScaler()
-        df[num_cols] = scaler.fit_transform(df[num_cols])
+        # scaler = StandardScaler()
+        # df[num_cols] = scaler.fit_transform(df[num_cols])
 
     return df

@@ -25,11 +25,10 @@ def load(start_date: str, end_date: str) -> Optional[pd.DataFrame]:
     """
     지정된 기간의 CSV 데이터를 로드하여 하나로 합칩니다.
     """
-    logger.info(f"Data Load Start: {start_date} ~ {end_date}")
 
-    # 경로 자동 설정 (이 파일 위치 기준으로 데이터 폴더 찾기)
-    base_dir = Path(__file__).resolve().parent.parent
-    data_dir = base_dir / 'data' / 'rawdata_2025'
+    # 경로 자동 설정 (Django settings.BASE_DIR을 기반으로 data 폴더 찾기)
+    from django.conf import settings
+    data_dir = Path(settings.BASE_DIR) / 'data' / 'rawdata-2025'
 
     if not data_dir.exists():
         logger.error(f"데이터 폴더를 찾을 수 없습니다: {data_dir}")
@@ -58,7 +57,6 @@ def load(start_date: str, end_date: str) -> Optional[pd.DataFrame]:
 
     if df_list:
         combined_df = pd.concat(df_list, ignore_index=True)
-        logger.info(f"Load Complete: 총 {len(df_list)}개 파일, {len(combined_df)} 행")
         return combined_df
     else:
         logger.warning("해당 기간에 로드된 데이터가 없습니다.")

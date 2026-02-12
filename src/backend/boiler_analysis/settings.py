@@ -53,7 +53,8 @@ INSTALLED_APPS = [
     # 3. 로컬 앱
     'boiler_analysis',
     'users',
-    'workspace'
+    'workspace',
+    'whatif'
 ]
 
 
